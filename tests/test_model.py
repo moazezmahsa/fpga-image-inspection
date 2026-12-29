@@ -23,6 +23,6 @@ def test_good_parts_are_ok():
     assert all(is_ok(edge_count(make_part(seed))) for seed in SEEDS)
 
 
-@pytest.mark.parametrize("defect", ["missing_hole", "scratch", "chipped_edge"])
+@pytest.mark.parametrize("defect", ["missing_hole", "scratch", "chipped_edge", "shifted_hole"])
 def test_defects_are_nok(defect):
     assert not any(is_ok(edge_count(make_part(seed, defect))) for seed in SEEDS)
